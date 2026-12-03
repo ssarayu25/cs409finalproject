@@ -6,7 +6,6 @@ const links = [
   { to: '/schedule', label: 'My Schedule' },
   { to: '/degree-audit', label: 'Degree Progress' },
   { to: '/saved-schedules', label: 'Saved Schedules' },
-  { to: '/walking-distance', label: 'Walking Distance' },
   { to: '/assistant', label: 'AI Assistant' },
 ];
 

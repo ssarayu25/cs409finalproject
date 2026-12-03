@@ -8,7 +8,6 @@ import { SelectionProvider } from './components/SelectionContext';
 import ScheduleGenerator from './pages/ScheduleGenerator';
 import DegreeAudit from './pages/DegreeAudit';
 import SavedSchedules from './pages/SavedSchedules';
-import WalkingDistance from './pages/WalkingDistance';
 import Assistant from './pages/Assistant';
 import NotFound from './pages/NotFound';
 
@@ -23,7 +22,6 @@ export default function App() {
         <Route path="schedule" element={<ScheduleGenerator />} />
         <Route path="degree-audit" element={<DegreeAudit />} />
         <Route path="saved-schedules" element={<SavedSchedules />} />
-        <Route path="walking-distance" element={<WalkingDistance />} />
         <Route path="assistant" element={<Assistant />} />
         <Route path="*" element={<NotFound />} />
       </Route>
