@@ -1,0 +1,52 @@
+.course-results { display: grid; gap: 16px; }
+.course-source { font-size: 12px; line-height: 1.5; margin: 40px 0 16px; }
+.course-source a, .back-link, .subtle-link, .text-button { color: #1d58a7; }
+.back-link { display: inline-block; font-size: 13px; font-weight: 700; margin-bottom: 24px; text-decoration: none; }
+.back-link:hover, .subtle-link:hover { text-decoration: underline; }
+.subtle-link { font-size: 13px; }
+.text-button { padding: 0; border: 0; background: none; text-decoration: underline; cursor: pointer; }
+.error-message { color: #a32f0b; line-height: 1.5; }
+.detail-card { display: grid; grid-template-columns: minmax(0, 3fr) minmax(150px, 1fr); gap: 30px; }
+.detail-card p { margin: 8px 0 16px; font-size: 14px; line-height: 1.5; }
+.detail-label { font-size: 13px; margin: 0; }
+.section-heading { margin-top: 32px; }
+.section-heading p { font-size: 14px; }
+.section-filters { display: flex; gap: 16px; flex-wrap: wrap; margin: 22px 0; }
+.section-filters label { display: flex; flex-direction: column; gap: 7px; color: #13294b; font-size: 12px; font-weight: 700; flex: 1 1 170px; }
+.section-filters select { width: 100%; min-height: 40px; padding: 8px; background: white; border: 1px solid #707372; border-radius: 4px; color: #252525; }
+.sections-list { display: grid; gap: 8px; }
+.section-table-head { display: grid; grid-template-columns: minmax(90px, .7fr) minmax(210px, 2fr) minmax(150px, 1fr) 130px; gap: 18px; padding: 14px 19px; background: #13294b; color: white; border-radius: 5px 5px 0 0; font-size: 12px; font-weight: 700; }
+.section-card { display: grid; grid-template-columns: minmax(90px, .7fr) minmax(210px, 2fr) minmax(150px, 1fr) auto; gap: 18px; align-items: start; font-size: 13px; line-height: 1.5; }
+.section-card > div:first-child { color: #13294b; }
+.section-card .button { align-self: center; }
+.section-crn { display: block; margin-top: 4px; color: #252525; }
+.meeting-details { display: flex; flex-direction: column; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+.meeting-details + .meeting-details { margin-top: 12px; }
+.meeting-details p { margin: 0; }
+.restriction-indicator, .warning-label { color: #c84113; font-weight: 700; }
+.small-note { font-size: 12px; line-height: 1.5; margin: 18px 0; }
+.restriction-dialog { width: min(520px, calc(100% - 32px)); max-height: 85vh; padding: 24px; border: 1px solid #8797ac; border-radius: 5px; color: #252525; box-shadow: 0 8px 28px #13294b33; }
+.restriction-dialog::backdrop { background: #13294b80; }
+.restriction-dialog p { line-height: 1.5; font-size: 14px; }
+.restriction-dialog .warning-label { font-size: 11px; text-transform: uppercase; margin: 0 0 14px; }
+.restriction-box { border: 1px solid #ff5f05; border-radius: 4px; background: #f4f4f4; padding: 12px; font-size: 13px; overflow-wrap: anywhere; }
+.restriction-box ul { padding-left: 20px; margin-bottom: 0; }
+.restriction-box li + li { margin-top: 8px; }
+.dialog-actions, .confirmation-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.dialog-actions .button { flex: 1 1 170px; }
+.confirmation-card { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 20px; border-color: #ff5f05; }
+.confirmation-card h2 { font-size: 17px; }
+.confirmation-card p { font-size: 13px; margin: 8px 0; }
+.confirmation-card .meeting-details { font-size: 13px; }
+
+@media (max-width: 900px) {
+  .section-table-head { display: none; }
+  .section-card { grid-template-columns: minmax(90px, 1fr) minmax(180px, 2fr); }
+  .section-card .button { justify-self: start; }
+}
+
+@media (max-width: 600px) {
+  .detail-card, .section-card { grid-template-columns: 1fr; }
+  .section-card .button { width: 100%; }
+  .dialog-actions .button, .confirmation-actions .button { width: 100%; }
+}
