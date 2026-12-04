@@ -119,3 +119,66 @@ export function calculateCourseGPA(rows, subject, number, startYear = 2022) {
   };
 }
 
+function normalizeInstructorName(name) {
+  return String(name || '')
+    .toLowerCase()
+    .replace(/[.,]/g, '')
+    .split(/\s+/)
+    .filter(Boolean)
+    .sort()
+    .join(' ');
+}
+
+export function calculateSectionGPA(rows, subject, number, section, startYear = 2022) {
+  // Get all instructors associated with this current section.
+  const instructors = new Set(
+    section.meetings
+      .flatMap((meeting) => meeting.instructors || [])
+      .map(normalizeInstructorName)
+  );
+
+  if (instructors.size === 0) return null;
+
+  // Find historical records for this course and its instructor(s).
+  const matchingRows = rows.filter((row) =>
+    row.Subject?.trim().toUpperCase() === subject.toUpperCase() &&
+    String(row.Number).trim() === String(number) &&
+    Number(row.Year) >= startYear &&
+    instructors.has(normalizeInstructorName(row['Primary Instructor']))
+  );
+
+  if (matchingRows.length === 0) return null;
+
+  const grades = Object.keys(gradePoints);
+  let totalPoints = 0;
+  let totalStudents = 0;
+  let recordsUsed = 0;
+
+  for (const row of matchingRows) {
+    // Skip incomplete grade distributions.
+    const validRow = grades.every((grade) =>
+      row[grade] !== '' &&
+      row[grade] != null &&
+      Number.isFinite(Number(row[grade])) &&
+      Number(row[grade]) >= 0
+    );
+
+    if (!validRow) continue;
+
+    recordsUsed++;
+
+    for (const grade of grades) {
+      const count = Number(row[grade]);
+      totalPoints += gradePoints[grade] * count;
+      totalStudents += count;
+    }
+  }
+
+  if (totalStudents === 0) return null;
+
+  return {
+    historicalGPA: totalPoints / totalStudents,
+    totalStudents,
+    recordsUsed
+  };
+}
