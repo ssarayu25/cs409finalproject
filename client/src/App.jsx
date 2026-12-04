@@ -11,6 +11,8 @@ import SavedSchedules from './pages/SavedSchedules';
 import Assistant from './pages/Assistant';
 import NotFound from './pages/NotFound';
 
+import GPATest from './pages/GPATest';
+
 export default function App() {
   return (
     <SelectionProvider><Routes>
@@ -24,6 +26,9 @@ export default function App() {
         <Route path="saved-schedules" element={<SavedSchedules />} />
         <Route path="assistant" element={<Assistant />} />
         <Route path="*" element={<NotFound />} />
+
+        <Route path="gpa-test" element={<GPATest />} />
+        
       </Route>
     </Routes></SelectionProvider>
   );
