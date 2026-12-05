@@ -7,10 +7,11 @@ and the AI assistant are not implemented yet.
 
 ## Getting started
 
-Install Node.js 20 or newer, then run these commands from the repository root:
+The client uses PapaParse to parse the historical UIUC GPA dataset. Install Node.js 20 or newer, then run these commands from the repository root:
 
 ```sh
 npm install
+npm install papaparse --workspace client
 npm run dev
 ```
 
@@ -75,3 +76,11 @@ parameter accepts `all`, `undergraduate`, or `graduate`. See
 
 Authentication and database integration can be added later without changing the
 current health endpoint.
+
+## Historical Course GPA
+
+IlliniPlan displays historical average GPA information for courses using the [UIUC GPA Dataset](https://github.com/wadefagen/datasets/).
+
+Historical GPA information is displayed on both the course search cards and individual course details pages. This allows students to compare courses based on their historical grade distributions before adding them to a potential schedule. Once schedules are created, IlliniPlan calculates an overall GPA based on this historical GPA information. Courses without available historical data display an unavailable message.
+
+The GPA dataset is separate from the Course Explorer API and does not require university API credentials.
