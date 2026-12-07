@@ -1,0 +1,391 @@
+
+.degree-audit {
+  color: var(--illini-blue);
+}
+
+.degree-audit .da-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.degree-audit .da-heading > .button {
+  margin-top: 24px;
+}
+
+.degree-audit .da-major {
+  width: 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.degree-audit input,
+.degree-audit select {
+  width: 100%;
+  min-width: 0;
+  min-height: 38px;
+  padding: 9px 12px;
+  border: 1px solid #d5d9de;
+  border-radius: 4px;
+  background: white;
+  color: #252525;
+  font-size: 13px;
+}
+
+.degree-audit .da-major select,
+.degree-audit .da-search input {
+  border-color: var(--illini-orange);
+}
+
+.degree-audit .da-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.degree-audit .da-muted {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #667085;
+  margin: 6px 0 14px;
+}
+
+.degree-audit .da-small {
+  font-size: 11px;
+  margin-top: 14px;
+}
+
+.degree-audit .da-small span {
+  color: #667085;
+}
+
+.degree-audit .da-percentage {
+  font-size: 30px;
+}
+
+.degree-audit .da-progress {
+  width: 100%;
+  height: 7px;
+  background: #e5e7eb;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.degree-audit .da-progress > div {
+  height: 100%;
+  background: var(--illini-orange);
+  border-radius: 10px;
+  transition: width 0.25s ease;
+}
+
+.degree-audit .da-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin: 16px 0 24px;
+}
+
+.degree-audit .da-stat {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.degree-audit .da-stat > strong {
+  font-size: 28px;
+}
+
+.degree-audit .da-stat b {
+  font-size: 13px;
+}
+
+.degree-audit .da-stat p {
+  margin: 5px 0 0;
+  color: #667085;
+  font-size: 11px;
+}
+
+.degree-audit .da-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.degree-audit .da-category {
+  margin-bottom: 12px;
+  padding: 14px 16px;
+}
+
+.degree-audit .da-category h2 {
+  font-size: 15px;
+}
+
+.degree-audit .da-category-button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: none;
+  background: transparent;
+  padding: 0 0 12px;
+  color: var(--illini-blue);
+  text-align: left;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.degree-audit .da-category-button span {
+  font-size: 11px;
+  color: #667085;
+  white-space: nowrap;
+}
+
+.degree-audit .da-requirements {
+  margin-top: 10px;
+}
+
+.degree-audit .da-requirement {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 5px 0;
+  font-size: 12px;
+  color: #252525;
+}
+
+.degree-audit .da-status {
+  min-width: 90px;
+  padding: 5px 8px;
+  border-radius: 3px;
+  font-size: 10px;
+  text-align: center;
+}
+
+.degree-audit .da-completed {
+  background: #e6f2e9;
+  color: #28633d;
+}
+
+.degree-audit .da-in-progress {
+  background: #e7edf6;
+  color: #254c80;
+}
+
+.degree-audit .da-remaining {
+  background: #f1f1f1;
+  color: #555;
+}
+
+.degree-audit .da-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.degree-audit .da-actions p {
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0 0 10px;
+}
+
+.degree-audit .da-note {
+  background: #e8edf5;
+  padding: 18px;
+  border-radius: 4px;
+  margin-top: 18px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.degree-audit .da-note p {
+  margin: 6px 0 0;
+}
+
+.degree-audit .da-search {
+  display: flex;
+  gap: 12px;
+}
+
+.degree-audit .da-course-list {
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.degree-audit .da-course-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr) 65px;
+  align-items: center;
+  gap: 12px;
+  border: none;
+  border-bottom: 1px solid #eee;
+  background: white;
+  padding: 14px 10px;
+  text-align: left;
+  color: var(--illini-blue);
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.degree-audit .da-course-row:hover,
+.degree-audit .da-course-row.da-selected {
+  background: #e8edf5;
+}
+
+.degree-audit .da-course-row small {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  color: #667085;
+}
+
+.degree-audit .da-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.degree-audit .da-tabs button {
+  flex: 1;
+  padding: 9px 10px;
+  border: 1px solid #d5d9de;
+  border-radius: 3px;
+  background: #f4f4f4;
+  color: var(--illini-blue);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.degree-audit .da-tabs button.da-active {
+  background: var(--illini-blue);
+  border-color: var(--illini-blue);
+  color: white;
+}
+
+.degree-audit .da-entry-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.degree-audit .da-entry-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.degree-audit .da-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.degree-audit .da-entry-form .button {
+  width: 100%;
+}
+
+.degree-audit .da-record {
+  margin-top: 20px;
+}
+
+.degree-audit .da-record-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  border-bottom: 1px solid #eee;
+  padding: 12px 0;
+}
+
+.degree-audit .da-record-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.degree-audit .da-suggestion {
+  margin-bottom: 14px;
+}
+
+.degree-audit .da-suggestion h2 {
+  font-size: 16px;
+  margin-top: 8px;
+}
+
+.degree-audit .da-suggestion .button {
+  width: 100%;
+}
+
+.degree-audit .da-outstanding {
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.degree-audit .da-disclaimer {
+  font-size: 11px;
+  color: #667085;
+  margin-top: 24px;
+  line-height: 1.5;
+}
+
+.degree-audit .da-error {
+  color: #a52828;
+  background: #fff0f0;
+  padding: 12px;
+  border-radius: 4px;
+}
+
+@media (max-width: 800px) {
+  .degree-audit .da-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .degree-audit .da-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .degree-audit .da-heading {
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .degree-audit .da-major {
+    width: 100%;
+  }
+}
+
+@media (max-width: 500px) {
+  .degree-audit .da-between {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .degree-audit .da-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .degree-audit .da-record-row {
+    flex-wrap: wrap;
+  }
+
+  .degree-audit .da-course-row {
+    grid-template-columns: 60px minmax(0, 1fr) 50px;
+    gap: 6px;
+  }
+
+  .degree-audit .da-search {
+    flex-direction: column;
+  }
+}
