@@ -1,8 +1,6 @@
-import { CourseError, createCourseService } from '../services/courseService.js';
+import { CourseError, courseService } from '../services/courseService.js';
 
-const service = createCourseService();
-
-export function createCourseController(courseService = service) {
+export function createCourseController(service = courseService) {
   const handle = (action) => async (req, res) => {
     try {
       res.json(await action(req));
@@ -14,11 +12,11 @@ export function createCourseController(courseService = service) {
   };
 
   return {
-    terms: handle(() => courseService.getTerms()),
-    search: handle((req) => courseService.search(req.query.term, req.query.q, req.query.level || 'all')),
-    course: handle((req) => courseService.getCourse(req.query.term, req.params.subject.toUpperCase(), req.params.number)),
+    terms: handle(() => service.getTerms()),
+    search: handle((req) => service.search(req.query.term, req.query.q, req.query.level || 'all')),
+    course: handle((req) => service.getCourse(req.query.term, req.params.subject.toUpperCase(), req.params.number)),
     sections: handle(async (req) => {
-      const course = await courseService.getCourse(req.query.term, req.params.subject.toUpperCase(), req.params.number, true);
+      const course = await service.getCourse(req.query.term, req.params.subject.toUpperCase(), req.params.number, true);
       return { sections: course.sections };
     }),
   };

@@ -20,7 +20,7 @@ export default function CourseDetails() {
   const [params] = useSearchParams();
   const term = params.get('term') || '2027-spring';
   const navigate = useNavigate();
-  const { addSelection, removeSelection, selections } = useSelections();
+  const { addSelection, removeSelection, selections, desiredCourses, addDesiredCourse } = useSelections();
   const [course, setCourse] = useState(null);
   const [sections, setSections] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -116,6 +116,14 @@ export default function CourseDetails() {
         <>
           <h1>{course.subject} {course.number}: {course.title || 'Course details'}</h1>
           <p className="page-description">{formatTerm(term)}</p>
+          <div className="confirmation-actions">
+            <Button
+              variant="secondary"
+              disabled={desiredCourses.some((item) => item.term === term && item.subject === course.subject && item.number === course.number)}
+              onClick={() => addDesiredCourse({ term, subject: course.subject, number: course.number, title: course.title })}
+            >{desiredCourses.some((item) => item.term === term && item.subject === course.subject && item.number === course.number) ? 'Course Added' : 'Add Course'}</Button>
+            <Button to="/schedule">View Desired Courses</Button>
+          </div>
           <Card className="detail-card">
             <div>
               <h2 className="detail-label">Course description</h2>

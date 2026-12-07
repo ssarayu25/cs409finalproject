@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import Button from '../components/Button';
 import Card from '../components/Card';
+import { useSelections } from '../components/SelectionContext';
 import { getTerms, searchCourses } from '../services/api';
 import '../styles/courses.css';
 //for gpa calculations
@@ -13,6 +14,7 @@ import {
 export default function CourseSearch() {
   const [params, setParams] = useSearchParams();
   const { pathname } = useLocation();
+  const { desiredCourses, addDesiredCourse } = useSelections();
   const [query, setQuery] = useState(params.get('q') || '');
   const [debouncedQuery, setDebouncedQuery] = useState(params.get('q') || '');
   const [term, setTerm] = useState(params.get('term') || '2027-spring');
@@ -175,6 +177,13 @@ export default function CourseSearch() {
                   </div>
                   <div className="course-actions">
                     <span className="credit-badge">{course.creditHours || 'Credit hours not published'}</span>
+                    <Button
+                      variant="secondary"
+                      disabled={desiredCourses.some((item) => item.term === term && item.subject === course.subject && item.number === course.number)}
+                      onClick={() => addDesiredCourse({ term, subject: course.subject, number: course.number, title: course.title })}
+                    >
+                      {desiredCourses.some((item) => item.term === term && item.subject === course.subject && item.number === course.number) ? 'Course Added' : 'Add Course'}
+                    </Button>
                     <Button to={`/courses/${course.subject}/${course.number}?${detailParams}`}>View Sections</Button>
                   </div>
                 </Card>

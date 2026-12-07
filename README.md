@@ -1,8 +1,8 @@
 # IlliniPlan
 
 IlliniPlan is a UIUC schedule-planning project. This repository provides a React
-frontend and an Express API. Course Search retrieves public UIUC Course Explorer
-data. Schedule generation, degree audits, walking distances, saved schedules,
+frontend and an Express API. Course Search and Schedule Generator use public
+UIUC Course Explorer data. Degree audits, walking distances, saved schedules,
 and the AI assistant are not implemented yet.
 
 ## Getting started
@@ -60,10 +60,10 @@ not expose a title-search endpoint, the first title search in a semester loads
 the public subject listings and can take longer. Responses are cached in memory
 for 15 minutes.
 
-Choose a course to see its published meetings and restrictions. Section
-selections live only in browser memory, are lost on refresh, and are not course
-registrations. My Schedule displays these temporary selections but does not
-generate a schedule. Course Explorer's public API requires no credentials or
+Choose a course to see its published meetings and restrictions, or add it to
+Desired Courses without selecting a section. Courses, section preferences, and
+generated plans live only in browser memory and are lost on refresh. They are
+not registrations. Course Explorer's public API requires no credentials or
 database. If the university API is unavailable, the UI shows an error rather
 than substituting sample data.
 
@@ -75,3 +75,29 @@ parameter accepts `all`, `undergraduate`, or `graduate`. See
 
 Authentication and database integration can be added later without changing the
 current health endpoint.
+
+## Schedule generator
+
+Add courses for a semester, then open My Schedule. You can lock or exclude
+sections, add breaks, choose class padding, and generate, browse, or compare
+plans. The API is `POST /api/schedules/generate`, with a JSON body containing
+`term`, `courses` (`subject`, `number`, optional `lockedCrns` and
+`excludedCrns` arrays), `breaks` (label, day codes `MTWRFSU`, start and end),
+and numeric `padding` in minutes. Results are returned in bounded pages; a
+limited search does not claim an exact total.
+
+Sections with unknown meeting times, dates, or component types are excluded
+with a warning. Different meeting dates are considered when checking conflicts.
+Course Explorer does not provide complete structured component and section
+pairing rules; the generator recognizes some published instructions and warns
+that all combinations need verification. It treats each observed meeting type
+as a required component, which may not reflect optional or alternative
+components. Unrecognized pairing and co-registration rules are not verified,
+so plans can include invalid combinations or omit valid ones. It cannot verify
+registration eligibility, seats, or holds. Always check official requirements
+through Student Self-Service before registering.
+
+Saved schedules and the authenticated CRUD endpoints are not implemented:
+this repository does not yet have a MongoDB connection, user authentication,
+or a Schedule model. The Save button is disabled rather than storing plans
+without user isolation.
