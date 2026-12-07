@@ -125,3 +125,5 @@ export function createCourseService(fetchImpl = fetch) {
 
   return { getTerms, getCourse, search };
 }
+
+export const courseService = createCourseService();

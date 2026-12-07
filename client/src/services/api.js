@@ -1,5 +1,5 @@
-async function request(path, signal) {
-  const response = await fetch(path, { signal });
+async function request(path, signal, options = {}) {
+  const response = await fetch(path, { signal, ...options });
   if (!response.ok) {
     let message = `Request failed (${response.status}).`;
     if (response.headers.get('content-type')?.includes('application/json')) {
@@ -32,4 +32,12 @@ export function getCourse(term, subject, number, signal) {
 export function getSections(term, subject, number, signal) {
   const params = new URLSearchParams({ term });
   return request(`/api/courses/${encodeURIComponent(subject)}/${encodeURIComponent(number)}/sections?${params}`, signal);
+}
+
+export function generateSchedules(preferences, signal) {
+  return request('/api/schedules/generate', signal, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(preferences),
+  });
 }

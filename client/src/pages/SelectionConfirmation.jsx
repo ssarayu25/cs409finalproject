@@ -35,7 +35,7 @@ export default function SelectionConfirmation() {
         <Button variant="secondary" to={`/courses?${backParams}`}>Add Another Course</Button>
         <Button to="/schedule">Continue to My Schedule</Button>
       </div>
-      <p className="small-note">Schedule generation is not available yet. You can review your temporary selections on My Schedule.</p>
+      <p className="small-note">Your selected section is optional; you can lock it when generating schedules.</p>
       <Link className="subtle-link" to="/courses">Return to course search</Link>
     </section>
   );
