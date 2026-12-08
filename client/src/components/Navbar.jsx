@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
+import { googleLogout } from '@react-oauth/google';
 
 const links = [
   { to: '/courses', label: 'Courses' },
@@ -41,6 +42,26 @@ export default function Navbar() {
               {label}
             </NavLink>
           ))}
+          <button
+            type="button"
+            onClick={() => {
+              googleLogout();
+              localStorage.removeItem('illiniPlanUser');
+              window.location.href = '/';
+            }}
+            style={{
+              background: 'transparent',
+              color: 'white',
+              border: '1px solid white',
+              borderRadius: '20px',
+              padding: '3px 8px',
+              fontSize: '12px',
+              width: 'fit-content',
+              cursor: 'pointer'
+            }}
+          >
+            Sign out
+          </button>
         </nav>
       </div>
     </header>
