@@ -43,22 +43,44 @@
       ]
     },
     {
-      "id": "technical",
-      "name": "Technical Electives",
-      "minimumCourses": 6,
-      "minimumCredits": 18,
-      "requirements": [
-        {"id": "team-project", "title": "Team Project Course", "manual": true},
-        {"id": "focus-area", "title": "Three Courses in One Focus Area", "manual": true}
-      ]
-    },
-    {
-      "id": "advanced",
-      "name": "Advanced Electives",
-      "minimumCourses": 2,
-      "minimumCredits": 6,
-      "requirements": []
-    },
+        "id": "technical",
+        "name": "Technical Electives",
+        "minimumCourses": 6,
+        "minimumCredits": 18,
+        "requirements": [
+            {
+            "id": "technical-elective",
+            "title": "Approved Technical Electives",
+            "credits": 18,
+            "manual": true
+            },
+            {
+            "id": "team-project",
+            "title": "Team Project Course",
+            "manual": true
+            },
+            {
+            "id": "focus-area",
+            "title": "Three Courses in One Focus Area",
+            "manual": true,
+            "minimumCourses": 3
+            }
+        ]
+        },
+        {
+        "id": "advanced",
+        "name": "Advanced Electives",
+        "minimumCourses": 2,
+        "minimumCredits": 6,
+        "requirements": [
+            {
+            "id": "advanced-elective",
+            "title": "Approved Advanced Electives",
+            "credits": 6,
+            "manual": true
+            }
+        ]
+        },
     {
       "id": "gened",
       "name": "General Education Requirements",

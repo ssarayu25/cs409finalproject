@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from 'react';
 import Card from '../components/Card';
 import Button from '../components/Button';
@@ -12,7 +11,8 @@ const EMPTY_ENTRY = {
   term: 'Fall 2026',
   credits: 3,
   grade: 'A',
-  status: 'Completed'
+  status: 'Completed',
+  fulfills: []
 };
 
 function loadCourses() {
@@ -96,6 +96,18 @@ export default function DegreeAudit() {
       ...current,
       [field]: value
     }));
+  }
+
+  function toggleRequirement(id) {
+    setEntry(current => {
+      const selected = current.fulfills || [];
+      return {
+        ...current,
+        fulfills: selected.includes(id)
+          ? selected.filter(item => item !== id)
+          : [...selected, id]
+      };
+    });
   }
 
   function selectCourse(course) {
@@ -197,8 +209,11 @@ export default function DegreeAudit() {
     .filter(requirement => requirement.courses?.length)
     .slice(0, 3);
 
-  const completedCourses = courses.filter(
-    course => course.status === 'Completed'
+  const completedCourses = courses.filter(course =>
+    course.status === 'Completed' &&
+    !['F', 'F+', 'F-', 'NC', 'W', 'I', 'U', 'NP'].includes(
+      String(course.grade || '').trim().toUpperCase()
+    )
   );
 
   function sourceCredits(source) {
@@ -211,7 +226,8 @@ export default function DegreeAudit() {
     if (requirement.completed) return 'Completed';
 
     const inProgress = courses.some(course =>
-      requirement.courses?.includes(course.code) &&
+      (requirement.courses?.includes(course.code) ||
+        (requirement.manual && course.fulfills?.includes(requirement.id))) &&
       course.status === 'In Progress'
     );
 
@@ -325,8 +341,16 @@ export default function DegreeAudit() {
                     </button>
 
                     <ProgressBar percentage={
-                      total ? finished / total * 100 : 0
+                      category.percentage ?? (total ? finished / total * 100 : 0)
                     } />
+                    {category.minimumCredits && (
+                      <p className="da-muted">
+                        {category.earnedCredits} / {category.minimumCredits} credits earned
+                        {category.minimumCourses && (
+                          <> · {category.completedCourses} / {category.minimumCourses} courses</>
+                        )}
+                      </p>
+                    )}
 
                     {isOpen && (
                       <div className="da-requirements">
@@ -347,6 +371,16 @@ export default function DegreeAudit() {
                                   {requirement.courses?.join(' / ')}
                                   {requirement.courses && ' — '}
                                   {requirement.title}
+                                  {requirement.manual && requirement.requiredCredits > 0 && (
+                                    <small className="da-credit-detail">
+                                      {requirement.earnedCredits} / {requirement.requiredCredits} credits earned
+                                    </small>
+                                  )}
+                                  {requirement.manual && requirement.minimumCourses && (
+                                    <small className="da-credit-detail">
+                                      {requirement.matchedCourses?.length || 0} / {requirement.minimumCourses} courses completed
+                                    </small>
+                                  )}
                                 </span>
                                 <span className={
                                   `da-status da-${status
@@ -570,6 +604,34 @@ export default function DegreeAudit() {
                   </label>
                 </div>
 
+                <div className="da-manual-requirements">
+                  <h3>Requirements Fulfilled</h3>
+                  <p className="da-muted">
+                    Core courses are matched automatically. Select additional applicable requirements.
+                  </p>
+                  {categories.filter(category => category.requirements.some(req => req.manual)).map(category => (
+                    <details key={category.id} className="da-requirement-group">
+                      <summary>
+                        {category.name} ({category.requirements.filter(req =>
+                          (entry.fulfills || []).includes(req.id)
+                        ).length} selected)
+                      </summary>
+                      {category.requirements.filter(req => req.manual).map(req => (
+                        <label key={req.id} className="da-checkbox-label">
+                          <input type="checkbox"
+                            checked={(entry.fulfills || []).includes(req.id)}
+                            onChange={() => toggleRequirement(req.id)} />
+                          <span>{req.title}</span>
+                        </label>
+                      ))}
+                    </details>
+                  ))}
+                  <p className="da-muted">
+                    {(entry.fulfills || []).length} requirements selected.
+                    Manual assignments are subject to advisor verification.
+                  </p>
+                </div>
+
                 <p className="da-muted">
                   Updating a recorded course replaces its previous entry.
                 </p>
@@ -711,16 +773,31 @@ export default function DegreeAudit() {
 
                       {outstanding.length ? outstanding.map(
                         (requirement, index) => (
-                          <p className="da-outstanding" key={index}>
-                            {requirement.courses?.join(' / ')}
-                            {requirement.courses && ' — '}
-                            {requirement.title}
-                          </p>
+                          <div className="da-outstanding" key={index}>
+                            <span>
+                              {requirement.courses?.join(' / ')}
+                              {requirement.courses && ' — '}
+                              {requirement.title}
+                            </span>
+                            {requirement.requiredCredits > 0 && (
+                              <small className="da-credit-detail">
+                                {requirement.remainingCredits} credits remaining
+                              </small>
+                            )}
+                            {requirement.minimumCourses && (
+                              <small className="da-credit-detail">
+                                {Math.max(0, requirement.minimumCourses - (requirement.matchedCourses?.length || 0))} courses remaining
+                              </small>
+                            )}
+                            {requirement.manual && (
+                              <small className="da-credit-detail">Manual verification required</small>
+                            )}
+                          </div>
                         )
                       ) : (
                         <p className="da-muted">
-                          {category.minimumCredits
-                            ? 'Manual elective review required.'
+                          {category.completed === false
+                            ? 'Additional category credit or course requirements remain.'
                             : 'All listed requirements completed.'}
                         </p>
                       )}

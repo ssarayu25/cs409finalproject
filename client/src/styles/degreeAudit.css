@@ -389,3 +389,60 @@
     flex-direction: column;
   }
 }
+
+.degree-audit .da-manual-requirements {
+  border-top: 1px solid #d5d9de;
+  padding-top: 16px;
+}
+
+.degree-audit .da-manual-requirements h3 {
+  font-size: 15px;
+  margin: 0 0 8px;
+}
+
+.degree-audit .da-requirement-group {
+  border: 1px solid #d5d9de;
+  border-radius: 4px;
+  margin-bottom: 8px;
+  padding: 12px;
+  background: #fafafa;
+}
+
+.degree-audit .da-requirement-group summary {
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.degree-audit .da-entry-form .da-checkbox-label {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 9px;
+  margin-top: 12px;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.degree-audit .da-checkbox-label input {
+  width: 16px;
+  height: 16px;
+  min-height: 16px;
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--illini-orange);
+}
+
+.degree-audit .da-credit-detail {
+  display: block;
+  font-size: 11px;
+  color: #667085;
+  margin-top: 4px;
+  font-weight: 400;
+}
+
+.degree-audit .da-outstanding {
+  border-bottom: 1px solid #eee;
+  padding: 10px 0;
+}
