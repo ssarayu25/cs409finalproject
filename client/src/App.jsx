@@ -8,10 +8,7 @@ import { SelectionProvider } from './components/SelectionContext';
 import ScheduleGenerator from './pages/ScheduleGenerator';
 import DegreeAudit from './pages/DegreeAudit';
 import SavedSchedules from './pages/SavedSchedules';
-import Assistant from './pages/Assistant';
 import NotFound from './pages/NotFound';
-
-import GPATest from './pages/GPATest';
 
 export default function App() {
   return (
@@ -24,10 +21,7 @@ export default function App() {
         <Route path="schedule" element={<ScheduleGenerator />} />
         <Route path="degree-audit" element={<DegreeAudit />} />
         <Route path="saved-schedules" element={<SavedSchedules />} />
-        <Route path="assistant" element={<Assistant />} />
         <Route path="*" element={<NotFound />} />
-
-        <Route path="gpa-test" element={<GPATest />} />
         
       </Route>
     </Routes></SelectionProvider>
