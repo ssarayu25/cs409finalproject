@@ -1,0 +1,101 @@
+{
+  "major": "Computer Science",
+  "degree": "Bachelor of Science",
+  "catalogYear": "2026-2027",
+  "totalCredits": 128,
+  "categories": [
+    {
+      "id": "core",
+      "name": "Core Computer Science Courses",
+      "requirements": [
+        {"courses": ["CS 124"], "title": "Introduction to Computer Science I", "credits": 3},
+        {"courses": ["CS 128"], "title": "Introduction to Computer Science II", "credits": 3},
+        {"courses": ["CS 173"], "title": "Discrete Structures", "credits": 3},
+        {"courses": ["CS 222"], "title": "Software Design Lab", "credits": 1},
+        {"courses": ["CS 225"], "title": "Data Structures", "credits": 4},
+        {"courses": ["CS 233"], "title": "Computer Architecture", "credits": 4},
+        {"courses": ["CS 341"], "title": "System Programming", "credits": 4},
+        {"courses": ["CS 357"], "title": "Numerical Methods I", "credits": 3},
+        {"courses": ["CS 361"], "title": "Probability and Statistics", "credits": 3},
+        {"courses": ["CS 374"], "title": "Algorithms and Models of Computation", "credits": 4},
+        {"courses": ["CS 421"], "title": "Programming Languages and Compilers", "credits": 3}
+      ]
+    },
+    {
+      "id": "math",
+      "name": "Mathematics & Science Requirements",
+      "requirements": [
+        {"courses": ["MATH 220", "MATH 221"], "title": "Calculus I", "credits": 4},
+        {"courses": ["MATH 231"], "title": "Calculus II", "credits": 3},
+        {"courses": ["MATH 241"], "title": "Calculus III", "credits": 4},
+        {"courses": ["MATH 257", "MATH 415", "MATH 416"], "title": "Linear Algebra", "credits": 3},
+        {"courses": ["PHYS 211"], "title": "University Physics: Mechanics", "credits": 4},
+        {"courses": ["PHYS 212"], "title": "University Physics: Electricity and Magnetism", "credits": 4},
+        {"id": "science-elective", "title": "Approved Science Elective", "credits": 3, "manual": true}
+      ]
+    },
+    {
+      "id": "professional",
+      "name": "Orientation & Professional Development",
+      "requirements": [
+        {"courses": ["ENG 100", "ENG 300"], "title": "Engineering Orientation", "credits": 1},
+        {"courses": ["CS 210", "CS 211"], "title": "Professional Ethics", "credits": 2}
+      ]
+    },
+    {
+        "id": "technical",
+        "name": "Technical Electives",
+        "minimumCourses": 6,
+        "minimumCredits": 18,
+        "requirements": [
+            {
+            "id": "technical-elective",
+            "title": "Approved Technical Electives",
+            "credits": 18,
+            "manual": true
+            },
+            {
+            "id": "team-project",
+            "title": "Team Project Course",
+            "manual": true
+            },
+            {
+            "id": "focus-area",
+            "title": "Three Courses in One Focus Area",
+            "manual": true,
+            "minimumCourses": 3
+            }
+        ]
+        },
+        {
+        "id": "advanced",
+        "name": "Advanced Electives",
+        "minimumCourses": 2,
+        "minimumCredits": 6,
+        "requirements": [
+            {
+            "id": "advanced-elective",
+            "title": "Approved Advanced Electives",
+            "credits": 6,
+            "manual": true
+            }
+        ]
+        },
+    {
+      "id": "gened",
+      "name": "General Education Requirements",
+      "requirements": [
+        {"id": "composition", "title": "Composition I", "credits": 4, "manual": true},
+        {"id": "advanced-composition", "title": "Advanced Composition", "credits": 3, "manual": true},
+        {"id": "humanities", "title": "Humanities & the Arts", "credits": 6, "manual": true},
+        {"id": "social", "title": "Social & Behavioral Sciences", "credits": 6, "manual": true},
+        {"id": "natural-science", "title": "Natural Sciences & Technology", "credits": 6, "manual": true},
+        {"id": "non-western", "title": "Non-Western Cultures", "credits": 3, "manual": true},
+        {"id": "us-minority", "title": "US Minority Cultures", "credits": 3, "manual": true},
+        {"id": "western", "title": "Western / Comparative Cultures", "credits": 3, "manual": true},
+        {"id": "quantitative", "title": "Quantitative Reasoning", "credits": 6, "manual": true},
+        {"id": "language", "title": "Language Other Than English", "manual": true}
+      ]
+    }
+  ]
+}
