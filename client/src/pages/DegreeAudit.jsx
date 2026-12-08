@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import Card from '../components/Card';
 import Button from '../components/Button';
+import { getTerms, searchCourses } from '../services/api';
 import { calculateAudit } from '../services/degreeApi';
 import '../styles/degreeAudit.css';
 
@@ -51,6 +52,61 @@ export default function DegreeAudit() {
   const [filter, setFilter] = useState('all');
   const [query, setQuery] = useState('');
   const [search, setSearch] = useState('');
+  const [terms, setTerms] = useState([]);
+  const [catalogTerm, setCatalogTerm] = useState('2027-spring');
+  const [catalogResults, setCatalogResults] = useState([]);
+  const [catalogLoading, setCatalogLoading] = useState(false);
+  const [catalogError, setCatalogError] = useState('');
+  const [termError, setTermError] = useState('');
+  const [searchAttempt, setSearchAttempt] = useState(0);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    getTerms(controller.signal).then(available => {
+      if (controller.signal.aborted) return;
+      setTerms(available);
+      setCatalogTerm(current => available.some(item => item.value === current)
+        ? current : available[0]?.value || '');
+      if (!available.length) setTermError('No catalog semesters available.');
+    }).catch(err => {
+      if (!controller.signal.aborted) setTermError(err.message);
+    });
+    return () => controller.abort();
+  }, []);
+
+  useEffect(() => {
+    if (screen !== 'add' || !terms.length || !catalogTerm || search.length < 2) {
+      setCatalogLoading(false);
+      setCatalogResults([]);
+      setCatalogError('');
+      return;
+    }
+    const controller = new AbortController();
+    setCatalogLoading(true);
+    setCatalogError('');
+    setCatalogResults([]);
+    searchCourses(catalogTerm, search, 'all', controller.signal)
+      .then(result => {
+        if (controller.signal.aborted) return;
+        setCatalogResults(result.courses.map(course => {
+          const hours = String(course.creditHours ?? '').trim();
+          const fixed = hours.match(/^(\d+(?:\.\d+)?)\s*(?:credit\s*)?hours?\.?$/i);
+          return {
+            code: `${course.subject} ${course.number}`,
+            title: course.title,
+            credits: fixed ? Number(fixed[1]) : '',
+            creditHours: hours
+          };
+        }));
+      })
+      .catch(err => {
+        if (!controller.signal.aborted) setCatalogError(err.message);
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setCatalogLoading(false);
+      });
+    return () => controller.abort();
+  }, [screen, terms, catalogTerm, search, searchAttempt]);
   const [entry, setEntry] = useState(EMPTY_ENTRY);
   const [error, setError] = useState('');
 
@@ -119,7 +175,7 @@ export default function DegreeAudit() {
       ...EMPTY_ENTRY,
       code: course.code,
       title: course.title,
-      credits: course.credits || 3
+      credits: course.credits ?? ''
     });
   }
 
@@ -134,7 +190,7 @@ export default function DegreeAudit() {
 
     const credits = Number(entry.credits);
 
-    if (!code || !Number.isFinite(credits) ||
+    if (!code || String(entry.credits).trim() === '' || !Number.isFinite(credits) ||
         credits < 0 || credits > 20) {
       return;
     }
@@ -199,11 +255,11 @@ export default function DegreeAudit() {
     ).values()
   );
 
-  const searchResults = catalogCourses.filter(course =>
-    `${course.code} ${course.title}`
-      .toLowerCase()
-      .includes(search.toLowerCase())
-  );
+  const searchResults = search.length >= 2 && !termError
+    ? catalogResults
+    : catalogCourses.filter(course =>
+        `${course.code} ${course.title}`.toLowerCase().includes(search.toLowerCase())
+      );
 
   const recommendations = remaining
     .filter(requirement => requirement.courses?.length)
@@ -458,14 +514,25 @@ export default function DegreeAudit() {
             <Card>
               <h2>Find a course</h2>
               <p className="da-muted">
-                Search supported requirements by course code or title.
+                Search the UIUC Course Explorer by course code or title.
               </p>
+
+              <label>
+                Catalog semester
+                <select value={catalogTerm} disabled={!terms.length}
+                  onChange={event => setCatalogTerm(event.target.value)}>
+                  {!terms.length && <option value={catalogTerm}>{termError ? 'Semesters unavailable' : 'Loading semesters...'}</option>}
+                  {terms.map(item => <option key={item.value} value={item.value}>{item.label}</option>)}
+                </select>
+              </label>
+              <p className="da-muted">Choose a catalog semester to search. Your actual completion term is entered separately.</p>
 
               <form
                 className="da-search"
                 onSubmit={event => {
                   event.preventDefault();
-                  setSearch(query);
+                  setSearch(query.trim());
+                  setSearchAttempt(value => value + 1);
                 }}
               >
                 <input
@@ -474,13 +541,16 @@ export default function DegreeAudit() {
                   value={query}
                   onChange={event => setQuery(event.target.value)}
                 />
-                <Button type="submit">Search</Button>
+                <Button type="submit" disabled={query.trim().length < 2 || (!terms.length && !termError)}>Search</Button>
               </form>
 
-              <h4>Suggested UIUC courses</h4>
+              <h4>{search.length >= 2 && !termError ? 'Course Explorer results' : 'Suggested UIUC courses'}</h4>
+              {termError && <p role="alert">{termError} Showing local requirements instead.</p>}
+              {catalogError && <p role="alert">{catalogError} Try again or enter the course manually.</p>}
+              {catalogLoading && <p role="status">Searching Course Explorer...</p>}
 
               <div className="da-course-list">
-                {searchResults.slice(0, 12).map(course => (
+                {(!catalogLoading ? searchResults : []).slice(0, 30).map(course => (
                   <button
                     key={course.code}
                     className={`da-course-row ${
@@ -492,7 +562,7 @@ export default function DegreeAudit() {
                     <strong>{course.code}</strong>
                     <span>
                       {course.title}
-                      <small>{course.credits} credits</small>
+                      <small>{course.creditHours || (course.credits === '' ? 'Enter credits manually' : `${course.credits} credits`)}</small>
                     </span>
                     <small>
                       {courses.some(item => item.code === course.code)
@@ -501,13 +571,13 @@ export default function DegreeAudit() {
                   </button>
                 ))}
 
-                {!searchResults.length && (
+                {!catalogLoading && !catalogError && !searchResults.length && (
                   <p>No matching courses. Enter a course manually.</p>
                 )}
               </div>
 
               <p className="da-muted">
-                Recorded courses are included in your current audit.
+                Select a result to fill the form. For variable or unknown credit hours, enter the credits you actually earned. You can also enter any course manually.
               </p>
             </Card>
 
@@ -826,7 +896,7 @@ export default function DegreeAudit() {
 
                     <Button
                       variant="secondary"
-                      to={`/courses/${subject}/${number}`}
+                      to={`/courses/${subject}/${number}?term=${encodeURIComponent(catalogTerm || '2027-spring')}`}
                     >
                       View Course Details ↗
                     </Button>
