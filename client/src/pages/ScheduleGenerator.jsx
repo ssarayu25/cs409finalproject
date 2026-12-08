@@ -3,8 +3,9 @@ import Button from '../components/Button';
 import Card from '../components/Card';
 import WeeklyCalendar from '../components/WeeklyCalendar';
 import { useSelections } from '../components/SelectionContext';
-import { generateSchedules, getSections } from '../services/api';
+import { generateSchedules, getSections, getCourse } from '../services/api';
 import { formatTerm } from '../utils/formatTerm';
+import { saveSchedule } from '../utils/savedSchedules';
 import '../styles/courses.css';
 import '../styles/schedule.css';
 
@@ -165,6 +166,62 @@ export default function ScheduleGenerator() {
 
   const selectedSchedules = comparison.map((item) => result?.schedules[item]).filter(Boolean);
 
+
+  async function handleSaveSchedule() {
+    const generatedSchedule = result?.schedules[index];
+
+    if (!generatedSchedule) return;
+
+    try {
+      // Get unique courses from the generated schedule.
+      const uniqueCourses = [
+        ...new Map(
+          generatedSchedule.map((item) => [
+            `${item.subject}|${item.number}`,
+            item,
+          ])
+        ).values(),
+      ];
+
+      // Retrieve course details, including credit hours.
+      const courseDetails = await Promise.all(
+        uniqueCourses.map(async (item) => {
+          const details = await getCourse(
+            term,
+            item.subject,
+            item.number
+          );
+
+          console.log(
+            `Course details for ${item.subject} ${item.number}:`,
+            details
+          );
+
+          return {
+            subject: item.subject,
+            number: item.number,
+            title: item.title || details.title,
+            creditHours: details.creditHours ?? null,
+          };
+        })
+      );
+
+      saveSchedule({
+        name: `Schedule ${index + 1}`,
+        term,
+        courses: courseDetails,
+        schedule: generatedSchedule,
+      });
+
+      alert("Schedule saved successfully!");
+    } catch (err) {
+      console.error("Error saving schedule:", err);
+      setError("Could not save this schedule. Please try again.");
+    }
+  }
+
+
+
   return (
     <section>
       <p className="eyebrow">Course planning / My schedule</p>
@@ -256,7 +313,13 @@ export default function ScheduleGenerator() {
                   {result.limited && <p className="small-note">Results are limited; the full number of schedules is not known.</p>}
                   <p className="small-note">Dates may differ by section. Overlapping blocks can represent different parts of term. Click a block for details.</p>
                   <WeeklyCalendar key={index} schedule={result.schedules[index]} breaks={planner.breaks} onLock={lockFromCalendar} />
-                  <div className="planner-actions"><Button disabled>Save Schedule</Button><span>Saving is unavailable until accounts and database storage are configured.</span></div>
+                  
+                  <div className="planner-actions">
+                    <Button onClick={handleSaveSchedule}>
+                      Save Schedule
+                    </Button>
+                  </div>
+
                   <div className="compare-controls">
                     <h3>Compare schedules</h3>
                     <p>Select at least two of the loaded schedules.</p>

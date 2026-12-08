@@ -1,10 +1,15 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import Button from '../components/Button';
 import Card from '../components/Card';
 import { useSelections } from '../components/SelectionContext';
 import { getTerms, searchCourses } from '../services/api';
 import '../styles/courses.css';
+//for gpa calculations
+import {
+  fetchGPAData,
+  calculateCourseGPA
+} from '../utils/gpaCalculator';
 
 export default function CourseSearch() {
   const [params, setParams] = useSearchParams();
@@ -20,6 +25,11 @@ export default function CourseSearch() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [retry, setRetry] = useState(0);
+
+  //for gpa calculations
+  const [gpaData, setGpaData] = useState([]);
+  const [gpaLoading, setGpaLoading] = useState(true);
+  const [gpaError, setGpaError] = useState('');
 
   useEffect(() => {
     const controller = new AbortController();
@@ -58,6 +68,41 @@ export default function CourseSearch() {
 
   const detailParams = new URLSearchParams({ term, q: debouncedQuery, level });
   const pendingQuery = query.trim() !== debouncedQuery;
+
+  //for gpa calculations
+  useEffect(() => {
+    async function loadGPAData() {
+      try {
+        const data = await fetchGPAData();
+        setGpaData(data);
+      } catch (err) {
+        console.error('Error loading GPA data:', err);
+        setGpaError('Historical GPA unavailable.');
+      } finally {
+        setGpaLoading(false);
+      }
+    }
+
+    loadGPAData();
+  }, []);
+
+  const courseGPAs = useMemo(() => {
+    if (!gpaData.length || !result?.courses) return {};
+
+    const gpas = {};
+
+    result.courses.forEach((course) => {
+      const key = `${course.subject}-${course.number}`;
+
+      gpas[key] = calculateCourseGPA(
+        gpaData,
+        course.subject,
+        course.number
+      );
+    });
+
+    return gpas;
+  }, [gpaData, result]);
 
   return (
     <section aria-labelledby="course-search-title">
@@ -108,6 +153,27 @@ export default function CourseSearch() {
                     <p className="course-code">{course.subject} {course.number}</p>
                     <h3>{course.title || 'Title not published'}</h3>
                     <p>{course.description || 'Description not published.'}</p>
+
+                    <div className="course-gpa">
+                      {gpaLoading ? (
+                        <p>Loading historical GPA...</p>
+                      ) : gpaError ? (
+                        <p>{gpaError}</p>
+                      ) : courseGPAs[`${course.subject}-${course.number}`] ? (
+                        <>
+                          <p>
+                            <strong>
+                              Historical Average GPA:{' '}
+                              {courseGPAs[
+                                `${course.subject}-${course.number}`
+                              ].historicalGPA.toFixed(2)}
+                            </strong>
+                          </p>
+                        </>
+                      ) : (
+                        <p>Historical GPA unavailable for this course.</p>
+                      )}
+                    </div>
                   </div>
                   <div className="course-actions">
                     <span className="credit-badge">{course.creditHours || 'Credit hours not published'}</span>

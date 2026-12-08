@@ -39,6 +39,19 @@
 .confirmation-card p { font-size: 13px; margin: 8px 0; }
 .confirmation-card .meeting-details { font-size: 13px; }
 
+.course-gpa {
+  margin-top: 12px;
+  padding: 10px 12px;
+  background-color: #f4f4f4;
+  border-radius: 8px;
+}
+
+.course-gpa p {
+  margin: 3px 0;
+  font-size: 0.9rem;
+  color: #13294b;
+}
+
 @media (max-width: 900px) {
   .section-table-head { display: none; }
   .section-card { grid-template-columns: minmax(90px, 1fr) minmax(180px, 2fr); }

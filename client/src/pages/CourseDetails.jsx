@@ -8,6 +8,10 @@ import { useSelections } from '../components/SelectionContext';
 import { getCourse, getSections } from '../services/api';
 import { formatTerm } from '../utils/formatTerm';
 import '../styles/courses.css';
+import {
+  fetchGPAData,
+  calculateCourseGPA
+} from '../utils/gpaCalculator';
 
 const days = [['M', 'Monday'], ['T', 'Tuesday'], ['W', 'Wednesday'], ['R', 'Thursday'], ['F', 'Friday'], ['S', 'Saturday'], ['U', 'Sunday']];
 
@@ -31,6 +35,10 @@ export default function CourseDetails() {
   const searchParams = new URLSearchParams(params);
   searchParams.delete('replace');
   searchParams.delete('crn');
+
+  const [historicalGPA, setHistoricalGPA] = useState(null);
+  const [gpaLoading, setGpaLoading] = useState(true);
+  const [gpaError, setGpaError] = useState('');
 
   useEffect(() => {
     const controller = new AbortController();
@@ -61,6 +69,44 @@ export default function CourseDetails() {
     navigate(`/courses/${subject}/${number}/selected?${next}`);
   }
 
+  useEffect(() => {
+    let cancelled = false;
+
+    async function loadCourseGPA() {
+      setGpaLoading(true);
+      setGpaError('');
+
+      try {
+        const rows = await fetchGPAData();
+
+        const result = calculateCourseGPA(
+          rows,
+          subject,
+          number
+        );
+
+        if (!cancelled) {
+          setHistoricalGPA(result);
+        }
+      } catch (err) {
+        console.error('Error loading historical GPA:', err);
+
+        if (!cancelled) {
+          setGpaError('Historical GPA unavailable.');
+        }
+      } finally {
+        if (!cancelled) {
+          setGpaLoading(false);
+        }
+      }
+    }
+
+    loadCourseGPA();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [subject, number]);
   return (
     <section>
       <Link className="back-link" to={`/courses?${searchParams}`}>‹ Back to search results</Link>
@@ -86,7 +132,21 @@ export default function CourseDetails() {
               {course.scheduleInformation && <><h2 className="detail-label">Schedule information</h2><p>{course.scheduleInformation}</p></>}
               {course.restrictions.length > 0 && <><h2 className="detail-label">Published course restrictions</h2>{course.restrictions.map((item) => <p key={item}>{item}</p>)}</>}
             </div>
-            <div><h2 className="detail-label">Credit hours</h2><p>{course.creditHours || 'Not published'}</p></div>
+            <div>
+              <h2 className="detail-label">Credit hours</h2>
+              <p>{course.creditHours || 'Not published'}</p>
+
+              <h2 className="detail-label">Historical Average GPA</h2>
+              {gpaLoading ? (
+                <p>Loading GPA...</p>
+              ) : gpaError ? (
+                <p>{gpaError}</p>
+              ) : historicalGPA ? (
+                <><p>{historicalGPA.historicalGPA.toFixed(2)}</p></>
+              ) : (
+                <p>No historical GPA data available.</p>
+              )}
+            </div>
           </Card>
           <div className="section-heading">
             <h2>Available sections</h2>
