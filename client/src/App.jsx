@@ -9,21 +9,25 @@ import ScheduleGenerator from './pages/ScheduleGenerator';
 import DegreeAudit from './pages/DegreeAudit';
 import SavedSchedules from './pages/SavedSchedules';
 import NotFound from './pages/NotFound';
+import Login from './pages/Login';
 
 export default function App() {
   return (
-    <SelectionProvider><Routes>
-      <Route element={<PageLayout />}>
-        <Route index element={<Home />} />
-        <Route path="courses" element={<CourseSearch />} />
-        <Route path="courses/:subject/:number" element={<CourseDetails />} />
-        <Route path="courses/:subject/:number/selected" element={<SelectionConfirmation />} />
-        <Route path="schedule" element={<ScheduleGenerator />} />
-        <Route path="degree-audit" element={<DegreeAudit />} />
-        <Route path="saved-schedules" element={<SavedSchedules />} />
-        <Route path="*" element={<NotFound />} />
-        
-      </Route>
-    </Routes></SelectionProvider>
+    <SelectionProvider>
+      <Routes>
+        <Route index element={<Login />} />
+
+        <Route element={<PageLayout />}>
+          <Route path="home" element={<Home />} />
+          <Route path="courses" element={<CourseSearch />} />
+          <Route path="courses/:subject/:number" element={<CourseDetails />} />
+          <Route path="courses/:subject/:number/selected" element={<SelectionConfirmation />} />
+          <Route path="schedule" element={<ScheduleGenerator />} />
+          <Route path="degree-audit" element={<DegreeAudit />} />
+          <Route path="saved-schedules" element={<SavedSchedules />} />
+          <Route path="*" element={<NotFound />} />
+        </Route>
+      </Routes>
+    </SelectionProvider>
   );
 }

@@ -16,11 +16,26 @@ const EMPTY_ENTRY = {
   fulfills: []
 };
 
+function getDegreeStorageKey() {
+  try {
+    const user = JSON.parse(
+      localStorage.getItem('illiniPlanUser') || 'null'
+    );
+
+    return user?.id
+      ? `degreeCourses:${user.id}`
+      : 'degreeCourses:guest';
+  } catch {
+    return 'degreeCourses:guest';
+  }
+}
+
 function loadCourses() {
   try {
     const stored = JSON.parse(
-      localStorage.getItem('degreeCourses') || '[]'
+      localStorage.getItem(getDegreeStorageKey()) || '[]'
     );
+
     return Array.isArray(stored) ? stored : [];
   } catch {
     return [];
@@ -125,7 +140,7 @@ export default function DegreeAudit() {
       });
 
     localStorage.setItem(
-      'degreeCourses',
+      getDegreeStorageKey(),
       JSON.stringify(courses)
     );
 
