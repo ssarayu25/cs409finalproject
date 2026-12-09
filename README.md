@@ -103,6 +103,32 @@ through Student Self-Service before registering.
 Saved schedules are stored in the browser's local storage, not in a database
 or synced across devices.
 
+### Degree Audit
+
+The Degree Audit feature allows UIUC Computer Science students
+to track their academic progress toward graduation through an
+unofficial, personalized degree audit.
+
+**Features:**
+- View overall degree progress and completed credit hours.
+- Add, edit, and remove previously taken courses.
+- Search the UIUC course catalog to populate course information.
+- Track completed, in-progress, AP, and transfer coursework.
+- View fulfilled and remaining degree requirements by category.
+- Calculate degree completion progress based on entered coursework.
+- Manually assign courses to applicable elective and general
+  education requirements.
+- Save academic records to MongoDB using Google authentication,
+  allowing users to access their coursework across sessions
+  and devices.
+
+**Implementation:**
+- React frontend with dynamic progress indicators.
+- Express REST API for degree requirement calculations.
+- MongoDB Atlas and Mongoose for persistent academic records.
+- Google ID token verification for user-specific database access.
+- Integration with the UIUC course catalog.
+
 ## Historical Course GPA
 
 IlliniPlan displays historical average GPA information for courses using the [UIUC GPA Dataset](https://github.com/wadefagen/datasets/).
