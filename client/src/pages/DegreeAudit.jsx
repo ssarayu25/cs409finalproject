@@ -2,7 +2,11 @@ import { useEffect, useState } from 'react';
 import Card from '../components/Card';
 import Button from '../components/Button';
 import { getTerms, searchCourses } from '../services/api';
-import { calculateAudit } from '../services/degreeApi';
+import {
+  calculateAudit,
+  loadDegreeRecords,
+  saveDegreeRecords
+} from '../services/degreeApi';
 import '../styles/degreeAudit.css';
 
 const EMPTY_ENTRY = {
@@ -16,31 +20,9 @@ const EMPTY_ENTRY = {
   fulfills: []
 };
 
-function getDegreeStorageKey() {
-  try {
-    const user = JSON.parse(
-      localStorage.getItem('illiniPlanUser') || 'null'
-    );
 
-    return user?.id
-      ? `degreeCourses:${user.id}`
-      : 'degreeCourses:guest';
-  } catch {
-    return 'degreeCourses:guest';
-  }
-}
 
-function loadCourses() {
-  try {
-    const stored = JSON.parse(
-      localStorage.getItem(getDegreeStorageKey()) || '[]'
-    );
 
-    return Array.isArray(stored) ? stored : [];
-  } catch {
-    return [];
-  }
-}
 
 function ProgressBar({ percentage }) {
   return (
@@ -61,7 +43,9 @@ function ProgressBar({ percentage }) {
 
 export default function DegreeAudit() {
   const [screen, setScreen] = useState('audit');
-  const [courses, setCourses] = useState(loadCourses);
+  const [courses, setCourses] = useState([]);
+  const [recordsLoaded, setRecordsLoaded] = useState(false);
+  const [saving, setSaving] = useState(false);
   const [audit, setAudit] = useState(null);
   const [expanded, setExpanded] = useState(['core']);
   const [filter, setFilter] = useState('all');
@@ -128,6 +112,26 @@ export default function DegreeAudit() {
   useEffect(() => {
     let active = true;
 
+    loadDegreeRecords()
+      .then(records => {
+        if (active) {
+          setCourses(records);
+          setRecordsLoaded(true);
+        }
+      })
+      .catch(err => {
+        if (active) setError(err.message);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!recordsLoaded) return;
+    let active = true;
+
     calculateAudit(courses)
       .then(result => {
         if (active) {
@@ -139,15 +143,10 @@ export default function DegreeAudit() {
         if (active) setError(err.message);
       });
 
-    localStorage.setItem(
-      getDegreeStorageKey(),
-      JSON.stringify(courses)
-    );
-
     return () => {
       active = false;
     };
-  }, [courses]);
+  }, [courses, recordsLoaded]);
 
   function navigate(nextScreen) {
     setScreen(nextScreen);
@@ -194,7 +193,7 @@ export default function DegreeAudit() {
     });
   }
 
-  function saveCourse(event) {
+  async function saveCourse(event) {
     event.preventDefault();
 
     const code = entry.code
@@ -216,19 +215,39 @@ export default function DegreeAudit() {
       credits
     };
 
-    setCourses(current => [
-      ...current.filter(course => course.code !== code),
+    if (saving || !recordsLoaded) return;
+    const nextCourses = [
+      ...courses.filter(course => course.code !== code),
       updated
-    ]);
-
-    setEntry(EMPTY_ENTRY);
-    navigate('audit');
+    ];
+    setSaving(true);
+    try {
+      const saved = await saveDegreeRecords(nextCourses);
+      setCourses(saved);
+      setEntry(EMPTY_ENTRY);
+      setError('');
+      navigate('audit');
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setSaving(false);
+    }
   }
 
-  function removeCourse(code) {
-    setCourses(current =>
-      current.filter(course => course.code !== code)
-    );
+  async function removeCourse(code) {
+    if (saving || !recordsLoaded) return;
+    setSaving(true);
+    try {
+      const saved = await saveDegreeRecords(
+        courses.filter(course => course.code !== code)
+      );
+      setCourses(saved);
+      setError('');
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setSaving(false);
+    }
   }
 
   if (!audit) {
@@ -721,8 +740,8 @@ export default function DegreeAudit() {
                   Updating a recorded course replaces its previous entry.
                 </p>
 
-                <Button type="submit">
-                  Save & Return to Audit
+                <Button type="submit" disabled={saving}>
+                  {saving ? 'Saving...' : 'Save & Return to Audit'}
                 </Button>
               </form>
             </Card>
@@ -758,12 +777,14 @@ export default function DegreeAudit() {
                 <div className="da-record-actions">
                   <Button
                     variant="secondary"
+                    disabled={saving}
                     onClick={() => selectCourse(course)}
                   >
                     Edit
                   </Button>
                   <Button
                     variant="secondary"
+                    disabled={saving}
                     onClick={() => removeCourse(course.code)}
                   >
                     Remove
