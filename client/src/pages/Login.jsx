@@ -68,12 +68,15 @@ export default function Login() {
                     '/api/auth/google',
                     { credentialsResponse }
                   );
-
+                  
                   localStorage.setItem(
                     'illiniPlanUser',
                     JSON.stringify(response.data.user)
                   );
-
+                  sessionStorage.setItem(
+                    'illiniPlanToken',
+                    credentialsResponse.credential
+                  );
                   navigate('/courses');
                 } catch (error) {
                   console.error('Login failed:', error.message);

@@ -47,6 +47,7 @@ export default function Navbar() {
             onClick={() => {
               googleLogout();
               localStorage.removeItem('illiniPlanUser');
+              sessionStorage.removeItem('illiniPlanToken');
               window.location.href = '/';
             }}
             style={{
