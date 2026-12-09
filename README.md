@@ -128,6 +128,8 @@ https://www.npmjs.com/package/@react-oauth/google
 
 https://developers.google.com/identity/protocols/oauth2
 
+https://developers.google.com/identity/gsi/web/guides/get-google-api-clientid
+
 ## LLM Logs
 https://chatgpt.com/c/6b123298-16d8-83ea-a47c-272bf7c60247 
 
