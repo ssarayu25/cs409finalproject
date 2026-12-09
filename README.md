@@ -110,6 +110,7 @@ IlliniPlan displays historical average GPA information for courses using the [UI
 Historical GPA information is displayed on both the course search cards and individual course details pages. This allows students to compare courses based on their historical grade distributions before adding them to a potential schedule. Once schedules are created, IlliniPlan calculates an overall GPA based on this historical GPA information. Courses without available historical data display an unavailable message.
 
 The GPA dataset is separate from the Course Explorer API and does not require university API credentials.
+
 ## Citations
 The following websites were consulted during the creation of this web app:
 https://www.youtube.com/watch?v=GuHN_ZqHExs
@@ -117,3 +118,4 @@ https://marmelab.com/blog/2024/11/18/google-authentication-react.html
 https://github.com/MomenSherif/react-oauth/issues/12
 https://stackoverflow.com/questions/62823530/reactjs-axios-uncaught-in-promise-error-network-error-uncaught-typeerr
 https://react.dev/warnings/invalid-hook-call-warning
+https://www.npmjs.com/package/@react-oauth/google 
