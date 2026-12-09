@@ -113,9 +113,19 @@ The GPA dataset is separate from the Course Explorer API and does not require un
 
 ## Citations
 The following websites were consulted during the creation of this web app:
+
 https://www.youtube.com/watch?v=GuHN_ZqHExs
+
 https://marmelab.com/blog/2024/11/18/google-authentication-react.html
+
 https://github.com/MomenSherif/react-oauth/issues/12
+
 https://stackoverflow.com/questions/62823530/reactjs-axios-uncaught-in-promise-error-network-error-uncaught-typeerr
+
 https://react.dev/warnings/invalid-hook-call-warning
+
 https://www.npmjs.com/package/@react-oauth/google 
+
+## LLM Logs
+https://chatgpt.com/c/6b123298-16d8-83ea-a47c-272bf7c60247 
+
