@@ -5,6 +5,8 @@ frontend and an Express API. Course Search and Schedule Generator use public
 UIUC Course Explorer data. Degree audits, walking distances, saved schedules,
 and the AI assistant are not implemented yet.
 
+Link: https://cs409finalproject-6gcf.onrender.com/
+
 ## Getting started
 
 The client uses PapaParse to parse the historical UIUC GPA dataset. Install Node.js 20 or newer, then run these commands from the repository root:
