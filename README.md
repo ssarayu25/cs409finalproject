@@ -126,6 +126,8 @@ https://react.dev/warnings/invalid-hook-call-warning
 
 https://www.npmjs.com/package/@react-oauth/google 
 
+https://developers.google.com/identity/protocols/oauth2
+
 ## LLM Logs
 https://chatgpt.com/c/6b123298-16d8-83ea-a47c-272bf7c60247 
 
