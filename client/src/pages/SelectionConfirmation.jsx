@@ -19,7 +19,7 @@ export default function SelectionConfirmation() {
 
   return (
     <section>
-      <p className="eyebrow">My schedule / {formatTerm(term || '')}</p>
+      <p className="eyebrow">Schedule generator / {formatTerm(term || '')}</p>
       <h1>{selected ? 'Added to Schedule' : 'Section selection'}</h1>
       <p className="page-description" role="status">{selected ? `Success — ${selected.subject} ${selected.number}, section ${selected.section.number} has been added to your selection.` : 'This section is not currently in your selection.'}</p>
       {selected && (
@@ -33,7 +33,7 @@ export default function SelectionConfirmation() {
       <div className="confirmation-actions">
         <Button variant="secondary" to={`/courses/${subject}/${number}?${changeParams}`}>{selected ? 'Change Selection' : 'Choose Another Section'}</Button>
         <Button variant="secondary" to={`/courses?${backParams}`}>Add Another Course</Button>
-        <Button to="/schedule">Continue to My Schedule</Button>
+        <Button to="/schedule">Continue to Schedule Generator</Button>
       </div>
       <p className="small-note">Your selected section is optional; you can lock it when generating schedules.</p>
       <Link className="subtle-link" to="/courses">Return to course search</Link>

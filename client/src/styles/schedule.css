@@ -10,7 +10,7 @@
 .desired-course summary { color: #1d58a7; cursor: pointer; margin-top: 10px; }
 .section-preference { padding: 10px 0; border-top: 1px solid #e1e3e5; line-height: 1.5; }
 .preference-controls { display: flex; gap: 16px; margin-top: 4px; }
-.preference-controls label, .day-options label, .compare-options label { display: inline-flex; gap: 4px; align-items: center; }
+.preference-controls label, .day-options label { display: inline-flex; gap: 4px; align-items: center; }
 .planner-label { display: flex; flex-direction: column; gap: 6px; margin: 14px 0; font-size: 13px; color: #13294b; font-weight: 700; }
 .planner-label input, .planner-label select { width: 100%; padding: 9px; border: 1px solid #707372; border-radius: 4px; background: white; color: #252525; }
 .day-options { display: flex; flex-wrap: wrap; gap: 9px; padding: 10px; border: 1px solid #d5d9de; font-size: 12px; }
@@ -36,13 +36,6 @@
 .calendar-detail { margin-top: 12px; padding: 16px; background: white; border: 1px solid #d5d9de; border-radius: 4px; font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
 .calendar-detail h3 { margin-top: 0; }
 .calendar-close { margin-left: 12px; }
-.compare-controls { margin-top: 30px; }
-.compare-options { display: flex; flex-wrap: wrap; gap: 12px; margin: 12px 0 18px; }
-.comparison-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 16px; }
-.comparison-grid p { font-size: 13px; line-height: 1.5; }
-.comparison-different, .comparison-same { padding: 8px; margin-bottom: 10px; font-size: 13px; overflow-wrap: anywhere; }
-.comparison-different { background: #fff0e4; border-left: 3px solid #ff5f05; }
-.comparison-same { background: #f4f4f4; }
 
 @media (max-width: 900px) {
   .planner-grid { grid-template-columns: 1fr; }
@@ -56,5 +49,4 @@
   .mobile-event { width: 100%; display: flex; flex-direction: column; gap: 3px; padding: 9px; margin-top: 5px; border: 1px solid #1d58a7; border-radius: 4px; color: #13294b; text-align: left; font-size: 13px; }
   .mobile-break { background: #e7e7e7; border: 1px dashed #707372; }
   .schedule-toolbar { flex-wrap: wrap; }
-  .comparison-grid { grid-template-columns: 1fr; }
 }

@@ -134,7 +134,7 @@ export default function SavedSchedules() {
   return (
     <section className="saved-schedules-page">
       <p className="eyebrow">Course planning / My schedules</p>
-      <h1>Saved Schedules</h1>
+      <h1>My Schedules</h1>
       <p className="page-description">
         View your saved schedules and compare their credit hours,
         historical GPA, and class times.

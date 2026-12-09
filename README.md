@@ -79,9 +79,9 @@ current health endpoint.
 
 ## Schedule generator
 
-Add courses for a semester, then open My Schedule. You can lock or exclude
-sections, add breaks, choose class padding, and generate, browse, or compare
-plans. The API is `POST /api/schedules/generate`, with a JSON body containing
+Add courses for a semester, then open Schedule Generator. You can lock or exclude
+sections, add breaks, choose class padding, and generate and browse plans. Save
+plans to compare them under My Schedules. The API is `POST /api/schedules/generate`, with a JSON body containing
 `term`, `courses` (`subject`, `number`, optional `lockedCrns` and
 `excludedCrns` arrays), `breaks` (label, day codes `MTWRFSU`, start and end),
 and numeric `padding` in minutes. Results are returned in bounded pages; a
@@ -98,10 +98,8 @@ so plans can include invalid combinations or omit valid ones. It cannot verify
 registration eligibility, seats, or holds. Always check official requirements
 through Student Self-Service before registering.
 
-Saved schedules and the authenticated CRUD endpoints are not implemented:
-this repository does not yet have a MongoDB connection, user authentication,
-or a Schedule model. The Save button is disabled rather than storing plans
-without user isolation.
+Saved schedules are stored in the browser's local storage, not in a database
+or synced across devices.
 
 ## Historical Course GPA
 

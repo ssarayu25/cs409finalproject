@@ -13,31 +13,6 @@ const DAYS = [['M', 'Mon'], ['T', 'Tue'], ['W', 'Wed'], ['R', 'Thu'], ['F', 'Fri
 const emptyBreak = { label: '', days: '', start: '12:00', end: '13:00' };
 const keyFor = (course) => `${course.term}|${course.subject}|${course.number}`;
 
-function summary(schedule) {
-  const days = new Set();
-  const byDay = {};
-  for (const item of schedule) {
-    for (const meeting of item.section.meetings) {
-      for (const day of meeting.days) {
-        days.add(day);
-        (byDay[day] ||= []).push(meeting);
-      }
-    }
-  }
-  const minutes = (time) => {
-    const match = /^(\d{1,2}):(\d{2})\s*(AM|PM)?$/i.exec(time);
-    if (!match) return 0;
-    const period = match[3]?.toUpperCase();
-    return (period ? Number(match[1]) % 12 + (period === 'PM' ? 12 : 0) : Number(match[1])) * 60 + Number(match[2]);
-  };
-  let gap = 0;
-  for (const meetings of Object.values(byDay)) {
-    const ordered = [...meetings].sort((a, b) => minutes(a.start) - minutes(b.start));
-    for (let i = 1; i < ordered.length; i++) gap += Math.max(0, minutes(ordered[i].start) - minutes(ordered[i - 1].end));
-  }
-  return { days: DAYS.filter(([day]) => days.has(day)).map(([, label]) => label).join(', ') || 'None', gap };
-}
-
 export default function ScheduleGenerator() {
   const { desiredCourses, removeDesiredCourse, selections, planner, setPlanner } = useSelections();
   const [sectionData, setSectionData] = useState({});
@@ -50,8 +25,6 @@ export default function ScheduleGenerator() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [index, setIndex] = useState(0);
-  const [comparison, setComparison] = useState([]);
-  const [showComparison, setShowComparison] = useState(false);
   const request = useRef(null);
   const terms = [...new Set(desiredCourses.map((course) => course.term))];
   const term = terms.includes(planner.term) ? planner.term : terms[0] || '';
@@ -121,7 +94,6 @@ export default function ScheduleGenerator() {
         excludedCrns: current.excludedCrns.filter((crn) => crn !== item.section.crn),
       } } };
     });
-    setShowComparison(false);
     setError('Section locked. Generate schedules again to apply the change.');
   }
 
@@ -148,7 +120,7 @@ export default function ScheduleGenerator() {
     request.current = controller;
     setLoading(true);
     setError('');
-    if (!more) { setComparison([]); setShowComparison(false); setIndex(0); }
+    if (!more) setIndex(0);
     try {
       const data = await generateSchedules({ ...preferences, offset: more ? result.schedules.length : 0, limit: 20 }, controller.signal);
       setPlanner((previous) => ({ ...previous, result: {
@@ -163,9 +135,6 @@ export default function ScheduleGenerator() {
       if (!controller.signal.aborted) setLoading(false);
     }
   }
-
-  const selectedSchedules = comparison.map((item) => result?.schedules[item]).filter(Boolean);
-
 
   async function handleSaveSchedule() {
     const generatedSchedule = result?.schedules[index];
@@ -224,9 +193,9 @@ export default function ScheduleGenerator() {
 
   return (
     <section>
-      <p className="eyebrow">Course planning / My schedule</p>
+      <p className="eyebrow">Course planning / Schedule generator</p>
       <h1>Schedule Generator</h1>
-      <p className="page-description">Build and compare plans using your desired courses and preferences.</p>
+      <p className="page-description">Build plans using your desired courses and preferences. Save plans to compare them in My Schedules.</p>
       <div className="plan-notice"><strong>Plan only.</strong> IlliniPlan does not register you, check seats, or verify eligibility. Use <a href="https://apps.uillinois.edu/selfservice/" target="_blank" rel="noreferrer">Student Self-Service</a> for registration.</div>
       <p className="small-note">Courses and preferences are temporary and will be lost on refresh.</p>
       <div className="planner-grid">
@@ -320,37 +289,6 @@ export default function ScheduleGenerator() {
                     </Button>
                   </div>
 
-                  <div className="compare-controls">
-                    <h3>Compare schedules</h3>
-                    <p>Select at least two of the loaded schedules.</p>
-                    <div className="compare-options">{result.schedules.map((_, scheduleIndex) => <label key={scheduleIndex}><input type="checkbox" checked={comparison.includes(scheduleIndex)} onChange={(event) => setComparison(event.target.checked ? [...comparison, scheduleIndex] : comparison.filter((item) => item !== scheduleIndex))} /> {scheduleIndex + 1}</label>)}</div>
-                    <Button variant="secondary" disabled={comparison.length < 2} onClick={() => setShowComparison(!showComparison)}>{showComparison ? 'Hide Comparison' : 'Compare Selected'}</Button>
-                  </div>
-                  {showComparison && selectedSchedules.length >= 2 && (
-                    <div className="comparison-grid">
-                      {comparison.map((scheduleIndex) => {
-                        const schedule = result.schedules[scheduleIndex];
-                        if (!schedule) return null;
-                        const info = summary(schedule);
-                        const allSummaries = selectedSchedules.map(summary);
-                        return (
-                          <Card key={scheduleIndex}>
-                            <h3>Schedule {scheduleIndex + 1}</h3>
-                            <p className={allSummaries.some((other) => other.days !== info.days) ? 'comparison-different' : ''}>Meeting days: {info.days}</p>
-                            <p className={allSummaries.some((other) => other.gap !== info.gap) ? 'comparison-different' : ''}>Nominal weekly gaps: {info.gap} minutes</p>
-                            {courses.map((course) => {
-                              const entries = schedule.filter((item) => item.subject === course.subject && item.number === course.number);
-                              const signature = (candidate) => candidate.filter((item) => item.subject === course.subject && item.number === course.number).map((item) => item.section.crn).sort().join(',');
-                              const different = selectedSchedules.some((candidate) => signature(candidate) !== signature(schedule));
-                              return <div className={different ? 'comparison-different' : 'comparison-same'} key={keyFor(course)}><strong>{course.subject} {course.number}{different ? ' · differs' : ''}</strong>{entries.map((item) => <p key={item.section.crn}>{item.section.number}: {item.section.meetings.map((meeting) => `${meeting.days} ${meeting.start}–${meeting.end}, ${meeting.instructors.join(', ') || 'instructor not published'}`).join('; ')}</p>)}</div>;
-                            })}
-                            <Button variant="secondary" onClick={() => { setIndex(scheduleIndex); setShowComparison(false); }}>Choose This Schedule</Button>
-                          </Card>
-                        );
-                      })}
-                      <p className="small-note">Meeting days and weekly gaps are illustrative and do not account for online locations or different date ranges.</p>
-                    </div>
-                  )}
                 </>
               )}
             </>

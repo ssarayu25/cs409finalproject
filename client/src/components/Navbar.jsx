@@ -4,9 +4,9 @@ import { googleLogout } from '@react-oauth/google';
 
 const links = [
   { to: '/courses', label: 'Courses' },
-  { to: '/schedule', label: 'My Schedule' },
+  { to: '/schedule', label: 'Schedule Generator' },
+  { to: '/saved-schedules', label: 'My Schedules' },
   { to: '/degree-audit', label: 'Degree Progress' },
-  { to: '/saved-schedules', label: 'Saved Schedules' },
 ];
 
 export default function Navbar() {
